@@ -15,7 +15,7 @@ class ActivesModel{
     return ActivesModel(id: json["id"].toString(),
         userId: json["user_id"].toString(),
         title: json["title"].toString(),
-        amount: json["amount"].float());
+        amount: json["amount"].toDouble());
   }
   Map<String, dynamic> toJson(){
     return{

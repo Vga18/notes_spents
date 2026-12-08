@@ -36,5 +36,4 @@ class ActivesRepositoryImpl extends ActivesRepository{
     // TODO: implement updateactive
     await _client.from(_tableName).update(active.toJson()).eq('id', active.id!);
   }
-  
 }

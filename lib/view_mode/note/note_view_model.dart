@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 import 'package:mobx/mobx.dart';
 import 'package:notes_spents/model/note.dart';
 import 'package:notes_spents/repository/note_repository.dart';

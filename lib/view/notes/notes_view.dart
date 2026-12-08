@@ -93,7 +93,7 @@ class _NotesViewState extends State<NotesView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Mis Notas', style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text('Mis Activos', style: TextStyle(fontWeight: FontWeight.bold)),
         elevation: 0,
         backgroundColor: Colors.transparent,
         foregroundColor: Colors.black87,
@@ -121,14 +121,13 @@ class _NotesViewState extends State<NotesView> {
           if(viewActive.isLoading) return Center(child: CircularProgressIndicator());
           //Verificamos si hay notas
           if(viewActive.active.isEmpty) return const Center(child: Text('No hay activos para mostrar'));
-
           return ListView.builder(
             itemCount: viewActive.active.length,
             itemBuilder: (_, index) {
               final active = viewActive.active[index];
               return ListTile(
                 title: Text(active.title),
-                subtitle: Text(active.amount.toString()),
+                subtitle: Text(active.amount.toStringAsFixed(2)),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [

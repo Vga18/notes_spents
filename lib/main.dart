@@ -6,7 +6,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  //Iniciaamos inyeccion de dependencias
   setupLocator();
   
   await Supabase.initialize(

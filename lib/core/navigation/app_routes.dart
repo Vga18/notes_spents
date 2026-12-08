@@ -8,6 +8,7 @@ import '../../view/auth/login_view.dart';
 import '../../view/auth/register_view.dart';
 import '../../view/auth/splash_view.dart';
 import '../../view/notes/notes_view.dart';
+import '../../view/notes/spents_view.dart';
 
 class AppRoutes {
   static final GoRouter router = GoRouter(
