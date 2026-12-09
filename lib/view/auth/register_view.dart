@@ -206,7 +206,7 @@ class _RegisterViewState extends State<RegisterView> {
                                 ),
                               );
                               //Nos vamos a la ventana de notesView y mandamos el viewModel.user!.id si todo bien
-                              context.go(notesView, extra: _authViewModel.user!.id);
+                              context.go(balanceView, extra: _authViewModel.user!.id);
                             }
                           }
                         },

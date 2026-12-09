@@ -31,7 +31,7 @@ class _SplashViewState extends State<SplashView> {
     //Validamos si hay una sesion
     if (hasActiveSession && _authViewModel.user!=null) {
       // Redirigir directamente al CRUD notesView y enviamos viewmodel.user!.id
-      context.go(notesView, extra: _authViewModel.user!.id);
+      context.go(balanceView, extra: _authViewModel.user!.id);
     } else {
       // Redirigir a la pantalla de Login si no hay una sesion
       context.go(loginView);

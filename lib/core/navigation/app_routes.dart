@@ -1,12 +1,12 @@
-import 'package:notes_spents/core/navigation/routes.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:notes_spents/core/navigation/routes.dart';
 
 import '../../view/auth/forgot_password_view.dart';
 import '../../view/auth/login_view.dart';
 import '../../view/auth/register_view.dart';
 import '../../view/auth/splash_view.dart';
+import '../../view/notes/balance_view.dart';
 import '../../view/notes/notes_view.dart';
 import '../../view/notes/spents_view.dart';
 
@@ -18,38 +18,55 @@ class AppRoutes {
       GoRoute(
         path: splashView,
         name: 'splash',
-        builder: (context, state) => SplashView(),
-        routes: [],
+        builder: (context, state) => const SplashView(),
       ),
       GoRoute(
         path: loginView,
         name: 'login',
-        builder: (context, state) => LoginView(),
+        builder: (context, state) => const LoginView(),
         routes: [
           GoRoute(
             path: registerView,
             name: 'register',
-            builder: (context, state) => RegisterView(),
+            builder: (context, state) => const RegisterView(),
           ),
           GoRoute(
             path: forgotPasswordView,
             name: 'forgotPassword',
-            builder: (context, state) => ForgotPasswordView(),
+            builder: (context, state) => const ForgotPasswordView(),
           ),
         ],
       ),
       GoRoute(
-        path: notesView,
-        name: 'notes',
-        builder: (context, state) => NotesView(userId: state.extra as String),
+        path: balanceView,
+        name: 'balance',
+        builder: (context, state) {
+          final userId = state.extra is String ? state.extra as String : '';
+          return BalanceView(userId: userId);
+        },
         routes: [
-          //Ventanas dentro de notes
+          GoRoute(
+            path: activesView,
+            name: 'actives',
+            builder: (context, state) {
+              final userId = state.extra is String ? state.extra as String : '';
+              return NotesView(userId: userId);
+            },
+          ),
+          GoRoute(
+            path: spentsView,
+            name: 'spents',
+            builder: (context, state) {
+              final userId = state.extra is String ? state.extra as String : '';
+              return SpentsView(userId: userId);
+            },
+          ),
         ],
       ),
     ],
   );
 
-  static _errorRoute() {
-    return Scaffold(body: Center(child: Text("Error: View not found")));
+  static Widget _errorRoute() {
+    return const Scaffold(body: Center(child: Text("Error: View not found 58")));
   }
 }

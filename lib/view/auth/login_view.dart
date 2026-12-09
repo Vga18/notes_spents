@@ -67,7 +67,7 @@ class _LoginViewState extends State<LoginView> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Gestiona tus notas de forma segura',
+                    'Gestiona tus gastos de forma segura',
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: Colors.grey[600],
@@ -170,7 +170,7 @@ class _LoginViewState extends State<LoginView> {
                             final success = await _authViewModel.login(_emailController.text.trim(), _passwordController.text.trim());
                             if (success) {
                               //Nos vamos a la ventana de notesView y mandamos el viewModel.user!.id si todo bien
-                              context.go(notesView,extra: _authViewModel.user!.id);
+                              context.go(balanceView,extra: _authViewModel.user!.id);
                             }
                           }
                         },
