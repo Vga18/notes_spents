@@ -15,6 +15,12 @@ Tambien se implento la intección de dependencias y el patro repositorio para la
 Se uso MBaaS (Mobile Backend as a Service) como opcion para la implentación de base datos, con la infraestructura que brinda Superbase en su version gratuita, con ello se realizo una autentificación de usuario basica y la creacion de base de datos
 
 ## Widgets
+![Login](assets/loginjpg.jpg)  --> ![balance](assets/balance.png) 
+
+--> ![actives](assets/actives.png) --> ![actives_model](assets/actives_model.png)
+
+
+--> ![spents](assets/spents.png) --> ![spents_model](assets/spents_model.png)
 
 ## Proximos pasos
 Todavia la app presentas fallas ademas de mejoras muy significaticas como que implentar una opción para que, cuando se cree una nota de gasto se agrege un listado de los activos que se tiene y con ello a ese mismo restarlo,
